@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TP STUDIO — Tim Perruchon</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #111520;
+      --surface-2: #181e2e;
+      --text: #f5f7fc;
+      --muted: #9aa6bf;
+      --accent: #007bff;
+      --accent-2: #4f8cff;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% -10%, #152b54 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 11, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 56px 0 44px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ec0ff;
+      background: rgba(0, 123, 255, 0.14);
+      border: 1px solid rgba(79, 140, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 7vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .slogan {
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      font-size: clamp(13px, 2.2vw, 16px);
+      color: #60a5fa;
+      margin-bottom: 22px;
+    }
+
+    .hero-banner {
+      width: 100%;
+      max-width: 920px;
+      aspect-ratio: 21 / 9;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid rgba(79, 140, 255, 0.35);
+      box-shadow: 0 18px 50px rgba(0, 123, 255, 0.22);
+      display: block;
+      margin: 0 auto 24px;
+    }
+
+    .hero p.lead {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent-2); }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #fff;
+    }
+
+    section { padding: 48px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    h2 { font-size: 28px; letter-spacing: -0.01em; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent-2);
+      background: rgba(0, 123, 255, 0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card h3 { font-size: 18px; }
+    .card p { color: var(--muted); font-size: 14px; flex: 1; }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-btn {
+      color: #9ec0ff;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .box .num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #60a5fa;
+      margin-bottom: 6px;
+    }
+
+    .box h3 { font-size: 17px; margin-bottom: 6px; }
+    .box p { font-size: 14px; color: var(--muted); }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(0, 123, 255, 0.18), rgba(79, 140, 255, 0.08));
+      border: 1px solid rgba(79, 140, 255, 0.3);
+      border-radius: 22px;
+      padding: 34px 24px;
+      text-align: center;
+    }
+
+    .contact-box p {
+      max-width: 540px;
+      margin: 10px auto 22px;
+      color: var(--muted);
+    }
+
+    dialog {
+      margin: auto;
+      width: min(540px, 92vw);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    dialog h3 { font-size: 22px; margin-bottom: 8px; }
+    dialog p { color: var(--muted); margin-bottom: 16px; font-size: 14px; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">TP STUDIO</a>
+      <nav class="nav-links">
+        <a href="#projets">Montages</a>
+        <a href="#services">Services</a>
+        <a href="#workflow">Étapes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="pill">Tim Perruchon • Studio Créatif</div>
+        <h1>TP STUDIO</h1>
+        <div class="slogan">CRÉE • PARTAGE • PROGRESSE</div>
+        <img class="hero-banner" src="./banniere-tp-studio.png" alt="Bannière TP STUDIO — Tim Perruchon" loading="eager" />
+        <p class="lead">
+          Montage vidéo dynamique, formats courts TikTok &amp; Reels, bruitages, miniatures et identité visuelle pensés pour retenir l’attention.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#projets">Voir les projets</a>
+          <a class="btn" href="https://www.instagram.com/tpstudio00/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="btn" href="https://www.tiktok.com/@tpstudio00" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Projets &amp; Montages</h2>
+            <p class="muted">Clique sur un projet pour voir les détails.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filtrer les projets">
+            <button class="filter-btn active" data-filter="all">Tout</button>
+            <button class="filter-btn" data-filter="montage">Montage</button>
+            <button class="filter-btn" data-filter="short">TikTok / Reels</button>
+            <button class="filter-btn" data-filter="identite">Identité</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card" data-cat="montage">
+            <img class="thumb" src="./setup-progresse.jpg" alt="Setup de montage et étalonnage TP STUDIO" loading="lazy" />
+            <div class="card-body">
+              <h3>Setup Montage &amp; Étalonnage</h3>
+              <p>Post-production sur écrans larges, courbes audio, contrôle colorimétrique et rythme maîtrisé.</p>
+              <div class="card-foot">
+                <span>16:9 • 4K</span>
+                <button class="link-btn" data-modal="Setup Montage &amp; Étalonnage" data-desc="Travail complet sur la timeline, l’équilibre des voix, les impacts sonores et un rendu bleu électrique propre.">Détails</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="short">
+            <img class="thumb" src="./tuto-miniature.jpg" alt="Miniature tutoriel montage TP STUDIO" loading="lazy" />
+            <div class="card-body">
+              <h3>Tutoriels &amp; Miniatures</h3>
+              <p>Miniatures percutantes, titres lisibles, effets d’énergie et formats courts prêts à cliquer.</p>
+              <div class="card-foot">
+                <span>YouTube &amp; Reels</span>
+                <button class="link-btn" data-modal="Tutoriels &amp; Miniatures" data-desc="Conception de visuels à fort contraste avec hiérarchie claire, éclairs et mise en avant du montage.">Détails</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="identite">
+            <img class="thumb" src="./banniere-tp-studio.png" alt="Identité visuelle TP STUDIO" loading="lazy" />
+            <div class="card-body">
+              <h3>Identité TP STUDIO</h3>
+              <p>Logo pinceau, couronne, palette bleu/blanc et déclinaisons cohérentes pour tous les réseaux.</p>
+              <div class="card-foot">
+                <span>Kit de marque</span>
+                <button class="link-btn" data-modal="Identité TP STUDIO" data-desc="Charte visuelle complète : design graphique, montage vidéo et création de contenus sous le slogan CRÉE • PARTAGE • PROGRESSE.">Détails</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Ce que je fais</h2>
+            <p class="muted">De l’idée brute jusqu’à l’export prêt à publier.</p>
+          </div>
+        </div>
+        <div class="cols-3">
+          <div class="box">
+            <div class="num">01 / MONTAGE</div>
+            <h3>Coupe &amp; Rythme</h3>
+            <p>Tri des rushs, narration, transitions fluides, animation légère et exports adaptés à chaque réseau.</p>
+          </div>
+          <div class="box">
+            <div class="num">02 / AUDIO</div>
+            <h3>Design Sonore</h3>
+            <p>Nettoyage de voix, montées, souffles, impacts et volumes calibrés pour casque et téléphone.</p>
+          </div>
+          <div class="box">
+            <div class="num">03 / VISUEL</div>
+            <h3>Miniatures &amp; Identité</h3>
+            <p>Étalonnage, bannières, miniatures et cohérence visuelle sur tout le profil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Étapes de travail</h2>
+            <p class="muted">Simple, rapide et efficace.</p>
+          </div>
+        </div>
+        <div class="cols-3">
+          <div class="box">
+            <div class="num">ÉTAPE 1</div>
+            <h3>Brief &amp; Références</h3>
+            <p>Objectif de la vidéo, ambiance recherchée, format cible et réception des rushs.</p>
+          </div>
+          <div class="box">
+            <div class="num">ÉTAPE 2</div>
+            <h3>V1 &amp; Rythme</h3>
+            <p>Structure, coupes, habillage et premier montage pour valider l’énergie.</p>
+          </div>
+          <div class="box">
+            <div class="num">ÉTAPE 3</div>
+            <h3>Finitions &amp; Export</h3>
+            <p>Ajustements finaux, mixage audio, étalonnage et livraison prête à poster.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <h2>Un projet ou une collaboration ?</h2>
+          <p>Envoie un message privé avec ton idée, tes rushs ou le format souhaité sur Instagram ou TikTok.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="https://www.instagram.com/tpstudio00/" target="_blank" rel="noopener noreferrer">Message Instagram (@tpstudio00)</a>
+            <a class="btn" href="https://www.tiktok.com/@tpstudio00" target="_blank" rel="noopener noreferrer">TikTok (@tpstudio00)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 TP STUDIO — Tim Perruchon • CRÉE • PARTAGE • PROGRESSE</div>
+  </footer>
+
+  <dialog id="project-modal">
+    <h3 id="modal-title">Projet</h3>
+    <p id="modal-desc"></p>
+    <div class="modal-actions">
+      <button class="btn" id="close-modal">Fermer</button>
+    </div>
+  </dialog>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    const modal = document.getElementById('project-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+
+    document.querySelectorAll('[data-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modalTitle.textContent = btn.dataset.modal;
+        modalDesc.textContent = btn.dataset.desc;
+        modal.showModal();
+      });
+    });
+
+    document.getElementById('close-modal').addEventListener('click', () => modal.close());
+  </script>
+</body>
+</html>
